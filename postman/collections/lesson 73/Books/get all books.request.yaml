@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/books
+method: GET
+order: 1000

@@ -1,0 +1,9 @@
+spring:
+  main:
+    banner-mode: off
+
+logging:
+  file:
+    name: logs/bookshelf.log
+  level:
+    kg.megalab.bookshelf: INFO

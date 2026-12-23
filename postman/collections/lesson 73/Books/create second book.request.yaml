@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/books
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Совершенный код\",\r
+
+    \    \"isbn\": \"9780735619678\",\r
+
+    \    \"publishedYear\": 2004,\r
+
+    \    \"totalCopies\": 4\r
+
+    }"
+order: 5000
