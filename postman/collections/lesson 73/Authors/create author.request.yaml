@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/authors
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"fullName\": \"Джоан Роулинг\",\r
+
+    \    \"birthYear\": 1965\r
+
+    }"
+order: 2000

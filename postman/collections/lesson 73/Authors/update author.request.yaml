@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/authors/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"fullName\": \"Джоан Кэтлин Роулинг\",\r
+
+    \    \"birthYear\": 1965\r
+
+    }"
+order: 4000

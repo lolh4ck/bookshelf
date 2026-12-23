@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/books
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Другая книга\",\r
+
+    \    \"isbn\": \"9780132350884\",\r
+
+    \    \"publishedYear\": 2020,\r
+
+    \    \"totalCopies\": 3\r
+
+    }"
+order: 1000
