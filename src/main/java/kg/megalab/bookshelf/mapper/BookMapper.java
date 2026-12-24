@@ -12,8 +12,7 @@ public class BookMapper {
                 request.title(),
                 request.isbn(),
                 request.publishedYear(),
-                request.totalCopies()
-        );
+                request.totalCopies());
     }
 
     public BookResponse toResponse(Book book) {
@@ -23,7 +22,6 @@ public class BookMapper {
                 book.getIsbn(),
                 book.getPublishedYear(),
                 book.getTotalCopies(),
-                book.getAvailableCopies()
-        );
+                book.getAvailableCopies());
     }
 }

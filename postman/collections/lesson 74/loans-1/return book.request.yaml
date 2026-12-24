@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/loans/1/return
+method: POST
+order: 4000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/readers
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"fullName\": \"Test Reader\",\r
+
+    \    \"email\": \"bigboss@gmail.com\",\r
+
+    \    \"phone\": \"+996700333444\"\r
+
+    }"
+order: 1000

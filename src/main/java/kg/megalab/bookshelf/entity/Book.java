@@ -6,7 +6,6 @@ import kg.megalab.bookshelf.exception.BusinessRuleException;
 @Entity
 @Table(name = "books")
 public class Book {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -75,12 +74,24 @@ public class Book {
         int onHand = totalCopies - availableCopies;
 
         if (newTotal < onHand) {
-            throw new BusinessRuleException(
-                    "Нельзя уменьшить фонд до " + newTotal + ": на руках " + onHand + " экз."
-            );
+            throw new BusinessRuleException("Нельзя уменьшить фонд до " + newTotal + ": на руках " + onHand + " экземпляров!");
         }
 
         this.availableCopies = newTotal - onHand;
         this.totalCopies = newTotal;
+    }
+
+    public void issueCopy() {
+        if (availableCopies == 0) {
+            throw new BusinessRuleException("Нет свободных экземпляров книги '" + title + "'!");
+        }
+        availableCopies--;
+    }
+
+    public void returnCopy() {
+        if (availableCopies == totalCopies) {
+            throw new IllegalStateException("Все экземпляры уже в библиотеке!");
+        }
+        availableCopies++;
     }
 }
