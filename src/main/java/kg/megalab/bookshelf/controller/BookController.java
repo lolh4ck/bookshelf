@@ -30,24 +30,19 @@ public class BookController {
     }
 
     @PostMapping
-    public ResponseEntity<BookResponse> create(
-            @Valid @RequestBody BookCreateRequest request) {
+    public ResponseEntity<BookResponse> create(@Valid @RequestBody BookCreateRequest request) {
         BookResponse response = bookService.create(request);
-
         return ResponseEntity.created(URI.create("/api/v1/books/" + response.id())).body(response);
     }
 
     @PutMapping("/{id}")
-    public BookResponse update(
-            @PathVariable Long id,
-            @Valid @RequestBody BookCreateRequest request) {
+    public BookResponse update(@PathVariable Long id, @Valid @RequestBody BookCreateRequest request) {
         return bookService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         bookService.delete(id);
-
         return ResponseEntity.noContent().build();
     }
 }

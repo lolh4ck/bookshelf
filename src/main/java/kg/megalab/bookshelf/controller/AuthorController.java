@@ -30,17 +30,14 @@ public class AuthorController {
     }
 
     @PostMapping
-    public ResponseEntity<AuthorResponse> create(
-            @Valid @RequestBody AuthorRequest request) {
+    public ResponseEntity<AuthorResponse> create(@Valid @RequestBody AuthorRequest request) {
         AuthorResponse response = authorService.create(request);
 
         return ResponseEntity.created(URI.create("/api/v1/authors/" + response.id())).body(response);
     }
 
     @PutMapping("/{id}")
-    public AuthorResponse update(
-            @PathVariable Long id,
-            @Valid @RequestBody AuthorRequest request) {
+    public AuthorResponse update(@PathVariable Long id, @Valid @RequestBody AuthorRequest request) {
         return authorService.update(id, request);
     }
 

@@ -44,8 +44,7 @@ public class BookService {
     public BookResponse update(Long id, BookCreateRequest request) {
         Book book = findBook(id);
 
-        if (!book.getIsbn().equals(request.isbn())
-                && bookRepository.existsByIsbn(request.isbn())) {
+        if (!book.getIsbn().equals(request.isbn()) && bookRepository.existsByIsbn(request.isbn())) {
             throw new BusinessRuleException("Книга с ISBN " + request.isbn() + " уже есть в каталоге");
         }
         book.setTitle(request.title());
@@ -63,7 +62,6 @@ public class BookService {
     }
 
     private Book findBook(Long id) {
-        return bookRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Книга", id));
+        return bookRepository.findById(id).orElseThrow(() -> new NotFoundException("Книга", id));
     }
 }

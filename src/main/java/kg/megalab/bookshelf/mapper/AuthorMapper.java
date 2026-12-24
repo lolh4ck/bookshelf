@@ -8,17 +8,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class AuthorMapper {
     public Author toEntity(AuthorRequest request) {
-        return new Author(
-                request.fullName(),
-                request.birthYear()
-        );
+        return new Author(request.fullName(), request.birthYear());
     }
 
     public AuthorResponse toResponse(Author author) {
-        return new AuthorResponse(
-                author.getId(),
-                author.getFullName(),
-                author.getBirthYear()
-        );
+        return new AuthorResponse(author.getId(), author.getFullName(), author.getBirthYear());
     }
 }

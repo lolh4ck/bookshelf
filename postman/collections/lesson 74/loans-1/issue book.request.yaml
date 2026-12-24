@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/loans
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"bookId\": 1,\r
+
+    \    \"readerId\": 1\r
+
+    }"
+order: 2000
