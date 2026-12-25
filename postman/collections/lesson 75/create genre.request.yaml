@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/genres
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Algorithms\"\r
+
+    }"
+order: 3000
