@@ -3,9 +3,11 @@ package kg.megalab.bookshelf.service;
 import kg.megalab.bookshelf.dto.AuthorRequest;
 import kg.megalab.bookshelf.dto.AuthorResponse;
 import kg.megalab.bookshelf.entity.Author;
+import kg.megalab.bookshelf.exception.BusinessRuleException;
 import kg.megalab.bookshelf.exception.NotFoundException;
 import kg.megalab.bookshelf.mapper.AuthorMapper;
 import kg.megalab.bookshelf.repository.AuthorRepository;
+import kg.megalab.bookshelf.repository.BookRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +18,12 @@ import java.util.List;
 public class AuthorService {
     private final AuthorRepository authorRepository;
     private final AuthorMapper authorMapper;
+    private final BookRepository bookRepository;
 
-    public AuthorService(AuthorRepository authorRepository, AuthorMapper authorMapper) {
+    public AuthorService(AuthorRepository authorRepository, AuthorMapper authorMapper, BookRepository bookRepository) {
         this.authorRepository = authorRepository;
         this.authorMapper = authorMapper;
+        this.bookRepository = bookRepository;
     }
 
     public List<AuthorResponse> findAll() {
@@ -48,6 +52,10 @@ public class AuthorService {
     @Transactional
     public void delete(Long id) {
         Author author = findAuthor(id);
+
+        if(bookRepository.existsByAuthorsId(id)){
+            throw new BusinessRuleException("У автора есть книги, удалить его нельзя!");
+        }
         authorRepository.delete(author);
     }
 

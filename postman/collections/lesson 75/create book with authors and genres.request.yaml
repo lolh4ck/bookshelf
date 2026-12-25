@@ -1,0 +1,21 @@
+$kind: http-request
+url: "\thttp://localhost:8081/api/v1/books"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Тестовая книга 21\",\r
+
+    \    \"isbn\": \"9780000000021\",\r
+
+    \    \"publishedYear\": 2025,\r
+
+    \    \"totalCopies\": 5,\r
+
+    \    \"authorIds\": [2, 3],\r
+
+    \    \"genreIds\": [1, 3]\r
+
+    }"
+order: 8000

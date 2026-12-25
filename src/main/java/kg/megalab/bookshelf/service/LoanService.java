@@ -39,14 +39,9 @@ public class LoanService {
         Book book = bookRepository.findById(request.bookId()).orElseThrow(() -> new NotFoundException("Книга", request.bookId()));
 
         Reader reader = readerRepository.findById(request.readerId()).orElseThrow(() -> new NotFoundException("Читатель", request.readerId()));
-
         book.issueCopy();
 
-        Loan loan = new Loan(
-                book,
-                reader,
-                LocalDate.now(),
-                LocalDate.now().plusDays(LOAN_DAYS));
+        Loan loan = new Loan(book, reader, LocalDate.now(), LocalDate.now().plusDays(LOAN_DAYS));
         return loanMapper.toResponse(loanRepository.save(loan));
     }
 

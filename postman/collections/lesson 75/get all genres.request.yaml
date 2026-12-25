@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/genres
+method: GET
+order: 4000

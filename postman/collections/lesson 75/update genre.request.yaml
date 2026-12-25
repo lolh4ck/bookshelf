@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/genres/6
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Алгоритмы и структуры данных\"\r
+
+    }"
+order: 5000

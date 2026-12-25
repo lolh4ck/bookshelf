@@ -12,6 +12,9 @@ spring:
 
   jpa:
     open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
 
 server:
   port: 8081

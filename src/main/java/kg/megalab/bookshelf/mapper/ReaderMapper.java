@@ -8,17 +8,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class ReaderMapper {
     public Reader toEntity(ReaderRequest request) {
-        return new Reader(
-                request.fullName(),
-                request.email(),
-                request.phone());
+        return new Reader(request.fullName(), request.email(), request.phone());
     }
 
     public ReaderResponse toResponse(Reader reader) {
-        return new ReaderResponse(
-                reader.getId(),
-                reader.getFullName(),
-                reader.getEmail(),
-                reader.getPhone());
+        return new ReaderResponse(reader.getId(), reader.getFullName(), reader.getEmail(), reader.getPhone());
     }
 }

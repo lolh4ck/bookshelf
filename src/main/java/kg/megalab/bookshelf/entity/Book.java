@@ -3,6 +3,10 @@ package kg.megalab.bookshelf.entity;
 import jakarta.persistence.*;
 import kg.megalab.bookshelf.exception.BusinessRuleException;
 
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "books")
 public class Book {
@@ -23,6 +27,16 @@ public class Book {
 
     @Column(nullable = false)
     private int availableCopies;
+
+    @ManyToMany
+    @JoinTable(name = "book_authors", joinColumns = @JoinColumn(name = "book_id"), inverseJoinColumns = @JoinColumn(name = "author_id")
+    )
+    private Set<Author> authors = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(name = "book_genres", joinColumns = @JoinColumn(name = "book_id"), inverseJoinColumns = @JoinColumn(name = "genre_id"))
+
+    private Set<Genre> genres = new HashSet<>();
 
     protected Book() {
     }
@@ -70,13 +84,34 @@ public class Book {
         return availableCopies;
     }
 
+    public Set<Author> getAuthors() {
+        return authors;
+    }
+
+    public Set<Genre> getGenres() {
+        return genres;
+    }
+
+    public void addAuthor(Author author) {
+        authors.add(author);
+    }
+
+    public void replaceAuthors(Collection<Author> newAuthors) {
+        authors.clear();
+        authors.addAll(newAuthors);
+    }
+
+    public void replaceGenres(Collection<Genre> newGenres) {
+        genres.clear();
+        genres.addAll(newGenres);
+    }
+
     public void changeTotalCopies(int newTotal) {
         int onHand = totalCopies - availableCopies;
 
         if (newTotal < onHand) {
             throw new BusinessRuleException("Нельзя уменьшить фонд до " + newTotal + ": на руках " + onHand + " экземпляров!");
         }
-
         this.availableCopies = newTotal - onHand;
         this.totalCopies = newTotal;
     }
