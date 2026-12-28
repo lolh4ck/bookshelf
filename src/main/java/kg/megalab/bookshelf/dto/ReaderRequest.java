@@ -13,5 +13,7 @@ public record ReaderRequest(
         @Email
         @Size(max = 150)
         String email,
+
+        @Size(max = 20)
         String phone) {
 }
