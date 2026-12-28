@@ -17,6 +17,8 @@ public class Reader {
 
     @Column(nullable = false, unique = true, length = 150)
     private String email;
+
+    @Column(length = 20)
     private String phone;
 
     @OneToMany(mappedBy = "reader")
