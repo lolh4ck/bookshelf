@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/books?yearFrom=2020&yearTo=1900
+method: GET
+queryParams:
+  yearFrom: "2020"
+  yearTo: "1900"
+order: 6000

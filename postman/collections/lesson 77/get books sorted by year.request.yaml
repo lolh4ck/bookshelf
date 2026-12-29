@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/books?sort=publishedYear,desc
+method: GET
+queryParams:
+  sort: publishedYear,desc
+order: 3000

@@ -1,16 +1,23 @@
 package kg.megalab.bookshelf.service;
 
 import kg.megalab.bookshelf.dto.BookCreateRequest;
+import kg.megalab.bookshelf.dto.BookFilter;
 import kg.megalab.bookshelf.dto.BookResponse;
+import kg.megalab.bookshelf.dto.PageResponse;
 import kg.megalab.bookshelf.entity.Author;
 import kg.megalab.bookshelf.entity.Book;
 import kg.megalab.bookshelf.entity.Genre;
 import kg.megalab.bookshelf.exception.BusinessRuleException;
+import kg.megalab.bookshelf.exception.InvalidRequestException;
 import kg.megalab.bookshelf.exception.NotFoundException;
 import kg.megalab.bookshelf.mapper.BookMapper;
 import kg.megalab.bookshelf.repository.AuthorRepository;
 import kg.megalab.bookshelf.repository.BookRepository;
 import kg.megalab.bookshelf.repository.GenreRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +27,8 @@ import java.util.Set;
 @Service
 @Transactional(readOnly = true)
 public class BookService {
+    private static final Set<String> SORTABLE = Set.of("title", "publishedYear", "availableCopies");
+    
     private final BookRepository bookRepository;
     private final BookMapper bookMapper;
     private final AuthorRepository authorRepository;
@@ -33,8 +42,28 @@ public class BookService {
         this.genreRepository = genreRepository;
     }
 
-    public List<BookResponse> findAll() {
-        return bookRepository.findAllBy().stream().map(bookMapper::toResponse).toList();
+    public PageResponse<BookResponse> findAll(BookFilter f, Pageable pageable) {
+        validateSort(pageable);
+
+        if (f.yearFrom() != null && f.yearTo() != null && f.yearFrom() > f.yearTo()) {
+            throw new InvalidRequestException("yearFrom не может быть больше yearTo");
+        }
+
+        Pageable sortedPageable = PageRequest.of(pageable.getPageNumber(),
+                pageable.getPageSize(), pageable.getSort().and(Sort.by("id")));
+
+        Page<BookResponse> page = bookRepository.search(f.authorId(), f.genreId(),
+                        f.yearFrom(), f.yearTo(), Boolean.TRUE.equals(f.onlyAvailable()), sortedPageable).map(bookMapper::toResponse);
+
+        return PageResponse.from(page);
+    }
+
+    private void validateSort(Pageable pageable) {
+        for (Sort.Order order : pageable.getSort()) {
+            if (!SORTABLE.contains(order.getProperty())) {
+                throw new InvalidRequestException("Сортировка по полю " + order.getProperty() + " не поддерживается");
+            }
+        }
     }
 
     public BookResponse findById(Long id) {

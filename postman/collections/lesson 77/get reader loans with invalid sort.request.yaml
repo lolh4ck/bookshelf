@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/readers/1/loans?sort=readerId
+method: GET
+queryParams:
+  sort: readerId
+order: 11000

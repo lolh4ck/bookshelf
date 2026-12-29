@@ -2,10 +2,14 @@ package kg.megalab.bookshelf.controller;
 
 import jakarta.validation.Valid;
 import kg.megalab.bookshelf.dto.LoanResponse;
+import kg.megalab.bookshelf.dto.PageResponse;
 import kg.megalab.bookshelf.dto.ReaderRequest;
 import kg.megalab.bookshelf.dto.ReaderResponse;
 import kg.megalab.bookshelf.service.LoanService;
 import kg.megalab.bookshelf.service.ReaderService;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -51,7 +55,9 @@ public class ReaderController {
     }
 
     @GetMapping("/{id}/loans")
-    public List<LoanResponse> findLoans(@PathVariable Long id) {
-        return loanService.findByReader(id);
+    public PageResponse<LoanResponse> findLoans(@PathVariable Long id,
+                                                @PageableDefault(size = 20, sort = "issuedAt",
+                                                direction = Sort.Direction.DESC)Pageable pageable) {
+        return loanService.findByReader(id, pageable);
     }
 }
