@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/books?authorId=3&genreId=2&yearFrom=1920&yearTo=1970&onlyAvailable=true
+method: GET
+queryParams:
+  authorId: "3"
+  genreId: "2"
+  yearFrom: "1920"
+  yearTo: "1970"
+  onlyAvailable: "true"
+order: 4000

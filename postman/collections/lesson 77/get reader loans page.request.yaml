@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/readers/1/loans?page=0&size=1
+method: GET
+queryParams:
+  page: "0"
+  size: "1"
+order: 10000
